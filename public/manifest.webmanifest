@@ -1,0 +1,18 @@
+{
+  "name": "Open Path — Web Foundations",
+  "short_name": "Open Path",
+  "description": "A four-week, hands-on path through HTML and CSS.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F5F5F4",
+  "theme_color": "#F5F5F4",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
+
