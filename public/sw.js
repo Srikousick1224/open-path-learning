@@ -1,15 +1,17 @@
 const CACHE_NAME = "open-path-shell-v2";
 const APP_PREFIX = "open-path-shell-";
+const APP_URL = new URL("./", self.registration.scope);
+const APP_ROOT = APP_URL.pathname;
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
     (async () => {
       const cache = await caches.open(CACHE_NAME);
-      const response = await fetch("/");
-      await cache.put("/", response.clone());
+      const response = await fetch(APP_URL);
+      await cache.put(APP_ROOT, response.clone());
       const html = await response.text();
       const assets = Array.from(html.matchAll(/(?:src|href)="([^"]+\.(?:js|css))"/g), (match) => match[1]);
-      await cache.addAll(["/manifest.webmanifest", "/icons/icon.svg", ...assets]);
+      await cache.addAll([new URL("manifest.webmanifest", APP_URL).href, new URL("icons/icon.svg", APP_URL).href, ...assets]);
       await self.skipWaiting();
     })(),
   );
@@ -34,10 +36,10 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          if (response.ok) caches.open(CACHE_NAME).then((cache) => cache.put("/", response.clone()));
+          if (response.ok) caches.open(CACHE_NAME).then((cache) => cache.put(APP_ROOT, response.clone()));
           return response;
         })
-        .catch(async () => (await caches.match("/")) || new Response("Open Path is offline. Reconnect once to load the app.", { status: 503 })),
+        .catch(async () => (await caches.match(APP_ROOT)) || new Response("Open Path is offline. Reconnect once to load the app.", { status: 503 })),
     );
     return;
   }

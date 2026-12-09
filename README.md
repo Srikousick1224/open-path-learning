@@ -8,6 +8,8 @@
 
 [Start learning](#the-four-week-path) · [Run it locally](#run-it-locally) · [Your data](#your-data-stays-yours)
 
+[Open the live site](https://srikousick1224.github.io/open-path-learning/)
+
 </div>
 
 ---
@@ -48,6 +50,8 @@ Open the local URL printed by Vite. To check the production build:
     npm run typecheck
     npm run build
     npm run preview
+
+The `main` branch deploys automatically to GitHub Pages through GitHub Actions.
 
 ## Your data stays yours
 
